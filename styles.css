@@ -1,0 +1,188 @@
+/* styles.css - Estilos delicados y minimalistas para Ari */
+:root {
+  --bg1: #f8f6f3;
+  --bg2: #f3eaf7;
+  --card-bg: #fffaf8cc;
+  --accent1: #f7e6ef;
+  --accent2: #e9e6fa;
+  --shadow: 0 8px 32px 0 rgba(60, 40, 80, 0.08);
+  --border: 18px;
+  --main: #bfaecc;
+  --text: #6d5d7a;
+  --muted: #b3a6b8;
+  --font: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, var(--bg1) 60%, var(--bg2) 100%);
+  font-family: var(--font);
+  color: var(--text);
+  transition: background 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+  overflow-x: hidden;
+}
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.18;
+  animation: float 8s ease-in-out infinite alternate;
+}
+.bubble1 {
+  width: 120px;
+  height: 120px;
+  left: 8vw;
+  top: 12vh;
+  background: var(--accent1);
+  animation-delay: 0s;
+}
+.bubble2 {
+  width: 80px;
+  height: 80px;
+  right: 10vw;
+  top: 60vh;
+  background: var(--accent2);
+  animation-delay: 2s;
+}
+.bubble3 {
+  width: 60px;
+  height: 60px;
+  left: 60vw;
+  top: 80vh;
+  background: var(--main);
+  opacity: 0.1;
+  animation-delay: 1.5s;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-18px) scale(1.08);
+  }
+}
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  animation: fadeIn 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.card {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  border-radius: var(--border);
+  padding: 2.2rem 1.5rem 1.7rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 370px;
+  width: 100%;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+  border: 1.5px solid #f3eaf7;
+  backdrop-filter: blur(8px);
+  will-change: transform, box-shadow;
+}
+.card:hover,
+.card:focus-within {
+  box-shadow: 0 12px 36px 0 rgba(120, 80, 160, 0.13);
+  transform: translateY(-2px) scale(1.012);
+}
+.title {
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.1rem;
+  color: var(--main);
+  text-align: center;
+  opacity: 0.92;
+  text-shadow:
+    0 1px 0 #fff6,
+    0 2px 8px #e9e6fa44;
+  user-select: none;
+}
+.audio-player {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+audio {
+  width: 100%;
+  outline: none;
+  border-radius: 12px;
+  background: #f7f5fa;
+  box-shadow: 0 2px 12px 0 #e9e6fa22;
+  transition: box-shadow 0.3s;
+}
+audio::-webkit-media-controls-panel {
+  background: #f7f5fa;
+  border-radius: 12px;
+}
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-timeline,
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+  filter: grayscale(0.2) brightness(1.08);
+}
+.subtitle {
+  font-size: 0.93rem;
+  color: var(--muted);
+  margin-top: 0.7rem;
+  text-align: center;
+  opacity: 0.7;
+  letter-spacing: 0.01em;
+  user-select: none;
+  min-height: 1.2em;
+}
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem 0.7rem 1.2rem 0.7rem;
+    max-width: 98vw;
+  }
+  .container {
+    padding: 0 0.2rem;
+  }
+  .title {
+    font-size: 1.05rem;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+  }
+}
